@@ -1,0 +1,75 @@
+{
+  "data": "features-synthetic.csv",
+  "rows": 520,
+  "train_rows": 308,
+  "test_rows": 132,
+  "test_runs": [
+    2,
+    3,
+    7,
+    14,
+    20,
+    23,
+    25,
+    29,
+    32,
+    37,
+    38,
+    39
+  ],
+  "threshold": 0.5,
+  "model": {
+    "full_vs_normal": {
+      "recall": 1.0,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "tp": 36,
+      "fp": 0,
+      "fn": 0,
+      "tn": 96
+    },
+    "partial_recall": 1.0,
+    "slow_recall": 0.0
+  },
+  "entropy_rule": {
+    "full_vs_normal": {
+      "recall": 1.0,
+      "false_alarm_rate": 0.0417,
+      "precision": 0.9,
+      "f1": 0.9474,
+      "tp": 36,
+      "fp": 4,
+      "fn": 0,
+      "tn": 92
+    },
+    "partial_recall": 0.0,
+    "slow_recall": 1.0
+  },
+  "dedup_ratio_rule": {
+    "full_vs_normal": {
+      "recall": 0.3333,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0,
+      "f1": 0.5,
+      "tp": 12,
+      "fp": 0,
+      "fn": 24,
+      "tn": 96
+    },
+    "partial_recall": 1.0,
+    "slow_recall": 0.0
+  },
+  "feature_importance": {
+    "reuse_ratio": 0.2827,
+    "new_entropy_mean": 0.2541,
+    "high_entropy_share": 0.1768,
+    "changed_files": 0.0098,
+    "new_files": 0.0,
+    "deleted_files": 0.0007,
+    "header_mismatch": 0.0216,
+    "size_change": 0.0263,
+    "new_bytes_ratio": 0.2277,
+    "unknown_ext": 0.0002
+  }
+}
