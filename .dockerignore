@@ -1,0 +1,6 @@
+.git
+data
+*.test
+.env
+ml/data
+benchmarks/results

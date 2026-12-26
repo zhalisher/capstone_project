@@ -1,0 +1,36 @@
+# One server for a small office (A1 decision AD4): PostgreSQL and the Go
+# application, both restarted automatically, data on permanent volumes.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vaultbackup
+      POSTGRES_USER: vaultbackup
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vaultbackup"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      VB_DATABASE_URL: postgres://vaultbackup:${POSTGRES_PASSWORD:-change-me}@db:5432/vaultbackup?sslmode=disable
+    ports:
+      - "8080:8080"
+    volumes:
+      - chunks:/data
+
+volumes:
+  pgdata:
+  chunks:
