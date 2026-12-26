@@ -1,0 +1,23 @@
+{{define "layout"}}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}} · VaultBackup</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/htmx.min.js" defer></script>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="/">VaultBackup</a>
+  {{with .Account}}
+    <a href="/">Repositories</a>
+    <a href="/tokens">API tokens</a>
+    {{if .IsAdmin}}<a href="/admin">Admin</a>{{end}}
+    <span class="small">{{.Email}}</span>
+    <form method="post" action="/logout"><button class="link" type="submit">Sign out</button></form>
+  {{end}}
+</div></header>
+<main>{{template "content" .}}</main>
+</body>
+</html>{{end}}

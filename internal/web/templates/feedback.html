@@ -1,0 +1,9 @@
+{{define "feedback"}}
+<div id="feedback">
+{{with .Snapshot.Risk}}{{if .Feedback}}<p class="small">Your answer: <b>{{if eq .Feedback "false_alarm"}}this was a false alarm{{else}}this was a real attack{{end}}</b>. Thank you.</p>{{end}}{{end}}
+<form class="row" hx-post="/snapshots/{{.Snapshot.ID}}/feedback" hx-target="#feedback" hx-swap="outerHTML">
+  <button class="secondary" name="mark" value="false_alarm">It was a false alarm</button>
+  <button class="danger" name="mark" value="confirmed">It was a real attack</button>
+</form>
+</div>
+{{end}}

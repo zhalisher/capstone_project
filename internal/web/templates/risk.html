@@ -1,0 +1,8 @@
+{{define "risk"}}
+<p>Risk: <span class="badge {{.Label}}">{{.Label}}</span>{{if gt .Score 0.0}} <span class="small muted">score {{printf "%.2f" .Score}}{{with .Model}}, {{.}}{{end}}</span>{{end}}{{with .Note}} <span class="small muted">({{.}})</span>{{end}}</p>
+{{if eq .Label "SUSPICIOUS"}}
+<p><b>This backup looks like files were encrypted by ransomware.</b> Nothing was deleted. Check your computer before you restore anything.</p>
+<ul>{{range .Reasons}}<li>{{reason .}}</li>{{end}}</ul>
+{{if .CleanSnapshotID}}<p>Last clean version: <a href="/snapshots/{{.CleanSnapshotID}}">version {{.CleanNumber}}</a>.</p>{{end}}
+{{end}}
+{{end}}

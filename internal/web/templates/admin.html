@@ -1,0 +1,31 @@
+{{define "content"}}
+<h1>Administration</h1>
+<p class="muted">You see statistics and alerts. File contents and file names stay private to their owners.</p>
+{{with .Overview}}
+<div class="stats">
+  <div class="stat"><span class="muted small">Accounts</span><b>{{.Accounts}}</b></div>
+  <div class="stat"><span class="muted small">Repositories</span><b>{{.Repos}}</b></div>
+  <div class="stat"><span class="muted small">Finished versions</span><b>{{.Completed}}</b></div>
+  <div class="stat"><span class="muted small">Failed versions</span><b>{{.Failed}}</b></div>
+  <div class="stat"><span class="muted small">Stored on disk</span><b>{{bytes .PhysicalBytes}}</b></div>
+  <div class="stat"><span class="muted small">Failed integrity checks</span><b>{{.IntegrityErrors}}</b></div>
+</div>
+<h2>Ransomware alerts</h2>
+{{if .Alerts}}
+<table>
+  <tr><th>When</th><th>User</th><th>Repository</th><th>Version</th><th>Score</th><th>User answer</th></tr>
+  {{range .Alerts}}<tr><td>{{when .ScoredAt}}</td><td>{{.Email}}</td><td>{{.RepoName}}</td><td>{{.Number}}</td><td>{{printf "%.2f" .Score}}</td><td>{{if .Feedback}}{{.Feedback}}{{else}}-{{end}}</td></tr>{{end}}
+</table>
+{{else}}<p class="muted">No alerts.</p>{{end}}
+<h2>Accounts</h2>
+<table>
+  <tr><th>Email</th><th>Name</th><th>Role</th><th>Repositories</th><th>Stored</th><th>Status</th><th></th></tr>
+  {{range .Users}}
+  <tr><td>{{.Email}}</td><td>{{.FullName}}</td><td>{{.Role}}</td><td>{{.Repos}}</td><td>{{bytes .PhysicalBytes}}</td>
+  <td>{{if .IsActive}}active{{else}}<b>blocked</b>{{end}}</td>
+  <td>{{if ne .ID $.Account.ID}}<form method="post" action="/admin/users/{{.ID}}/{{if .IsActive}}block{{else}}unblock{{end}}">
+    <button class="{{if .IsActive}}danger{{else}}secondary{{end}}" type="submit">{{if .IsActive}}Block{{else}}Unblock{{end}}</button></form>{{end}}</td></tr>
+  {{end}}
+</table>
+{{end}}
+{{end}}

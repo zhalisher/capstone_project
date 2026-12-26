@@ -1,0 +1,18 @@
+{{define "content"}}
+<h1>Your repositories</h1>
+{{with .Error}}<div class="error">{{.}}</div>{{end}}
+<div class="card">
+  <form method="post" action="/repos" class="row">
+    <div><label for="name">New repository</label><input id="name" type="text" name="name" placeholder="for example Accounting" required maxlength="100"></div>
+    <button type="submit">Create</button>
+  </form>
+</div>
+{{if .Repos}}
+<table>
+  <tr><th>Name</th><th>Versions</th><th>Size of all versions</th><th>Stored on disk</th><th>Saved</th></tr>
+  {{range .Repos}}
+  <tr><td><a href="/repos/{{.ID}}">{{.Name}}</a></td><td>{{.Snapshots}}</td><td>{{bytes .LogicalBytes}}</td><td>{{bytes .PhysicalBytes}}</td><td>{{pct .SavingPercent}}</td></tr>
+  {{end}}
+</table>
+{{else}}<p class="muted">You have no repositories yet. Create one to start your first backup.</p>{{end}}
+{{end}}

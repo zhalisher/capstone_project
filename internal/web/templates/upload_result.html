@@ -1,0 +1,11 @@
+{{define "upload_result"}}
+{{if .Error}}<div class="error">{{.Error}}</div>
+{{else}}{{with .Result}}
+<div class="{{if and .Snapshot.Risk (eq .Snapshot.Risk.Label "SUSPICIOUS")}}alert{{else}}ok{{end}}">
+  <b>Version {{.Snapshot.Number}} is saved.</b>
+  {{.Snapshot.Files}} files, {{bytes .Stats.LogicalBytes}}. New data stored: {{bytes .Stats.NewBytes}} ({{pct .SavingPercent}} reused).
+  {{with .Snapshot.Risk}}{{template "risk" .}}{{end}}
+  <p><a href="/snapshots/{{.Snapshot.ID}}">Open version {{.Snapshot.Number}}</a> · <a href="">Refresh history</a></p>
+</div>
+{{end}}{{end}}
+{{end}}

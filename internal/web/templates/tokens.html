@@ -1,0 +1,23 @@
+{{define "content"}}
+<h1>API tokens for vbtool</h1>
+<p class="muted">vbtool runs without a person, for example from Windows Task Scheduler every evening, so it signs in with a personal token. The server keeps only a hash of each token.</p>
+{{with .NewToken}}
+<div class="ok"><b>Copy this token now. It is shown only once.</b><code class="token">{{.}}</code>
+<p class="small">Example: <code>vbtool backup -server {{$.BaseURL}} -token {{.}} -repo REPOSITORY_ID C:\Office\Docs</code></p></div>
+{{end}}
+<div class="card">
+  <form method="post" action="/tokens" class="row">
+    <div><label for="name">Token name</label><input id="name" type="text" name="name" placeholder="for example office-pc" maxlength="60"></div>
+    <button type="submit">Create token</button>
+  </form>
+</div>
+{{if .Tokens}}
+<table>
+  <tr><th>Name</th><th>Created</th><th>Expires</th><th>Last used</th><th></th></tr>
+  {{range .Tokens}}
+  <tr><td>{{.Name}}</td><td>{{when .CreatedAt}}</td><td>{{when .ExpiresAt}}</td><td>{{if .LastUsedAt}}{{when .LastUsedAt}}{{else}}never{{end}}</td>
+  <td><form method="post" action="/tokens/{{.ID}}/revoke"><button class="danger" type="submit">Revoke</button></form></td></tr>
+  {{end}}
+</table>
+{{end}}
+{{end}}

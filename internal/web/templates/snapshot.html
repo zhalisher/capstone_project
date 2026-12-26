@@ -1,0 +1,19 @@
+{{define "content"}}
+<p class="small"><a href="/">Repositories</a> / <a href="/repos/{{.Repo.ID}}">{{.Repo.Name}}</a> /</p>
+<h1>Version {{.Snapshot.Number}}</h1>
+<p class="muted">{{.Snapshot.Files}} files, {{bytes .Snapshot.LogicalBytes}}, received {{when .Snapshot.ReceivedAt}} by {{.Snapshot.Source}}.</p>
+{{with .Snapshot.Risk}}
+<div class="card {{if eq .Label "SUSPICIOUS"}}alert{{end}}">
+  {{template "risk" .}}
+  {{if eq .Label "SUSPICIOUS"}}{{template "feedback" $}}{{end}}
+</div>
+{{end}}
+<h2>Files</h2>
+<table>
+  <tr><th>Path</th><th>Size</th><th>SHA-256</th><th></th></tr>
+  {{range .Files}}
+  <tr><td>{{.Entry.Path}}</td><td>{{bytes .Entry.Size}}</td><td class="small muted">{{shorthash .Entry.Hash}}</td><td><a class="btn" href="/files/{{.ID}}/download">Restore</a></td></tr>
+  {{end}}
+</table>
+<p class="small muted">Every restore checks each chunk and the whole file first. A damaged file is never sent.</p>
+{{end}}

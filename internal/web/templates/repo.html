@@ -1,0 +1,36 @@
+{{define "content"}}
+<p class="small"><a href="/">Repositories</a> /</p>
+<h1>{{.Repo.Name}}</h1>
+<div class="stats">
+  <div class="stat"><span class="muted small">Versions</span><b>{{.Repo.Snapshots}}</b></div>
+  <div class="stat"><span class="muted small">All versions together</span><b>{{bytes .Repo.LogicalBytes}}</b></div>
+  <div class="stat"><span class="muted small">Stored on disk</span><b>{{bytes .Repo.PhysicalBytes}}</b></div>
+  <div class="stat"><span class="muted small">Saved by deduplication</span><b>{{pct .Repo.SavingPercent}}</b></div>
+</div>
+
+<h2>New backup</h2>
+<div class="card">
+  <form hx-post="/repos/{{.Repo.ID}}/upload" hx-encoding="multipart/form-data" hx-target="#result" hx-indicator="#busy" class="row">
+    <div><label for="file">ZIP file of your folder (up to {{bytes .MaxUpload}})</label><input id="file" type="file" name="file" accept=".zip,application/zip" required></div>
+    <button type="submit">Start backup</button>
+  </form>
+  <p id="busy" class="htmx-indicator muted">Uploading and checking your files…</p>
+  <div id="result"></div>
+  <p class="small muted">For automatic backups every evening, use <code>vbtool backup -repo {{.Repo.ID}} FOLDER</code> with a token from the API tokens page.</p>
+</div>
+
+<h2>Version history</h2>
+{{if .Snapshots}}
+<table>
+  <tr><th>Version</th><th>Status</th><th>Risk</th><th>Files</th><th>Size</th><th>New data</th><th>Source</th><th>Received</th></tr>
+  {{range .Snapshots}}
+  <tr>
+    <td>{{if eq .Status "COMPLETED"}}<a href="/snapshots/{{.ID}}">Version {{.Number}}</a>{{else}}Version {{.Number}}{{end}}</td>
+    <td><span class="badge {{.Status}}">{{.Status}}</span>{{if .Error}}<div class="small muted">{{.Error}}</div>{{end}}</td>
+    <td>{{with .Risk}}<span class="badge {{.Label}}">{{.Label}}</span>{{if eq .Feedback "false_alarm"}} <span class="small muted">false alarm</span>{{end}}{{else}}-{{end}}</td>
+    <td>{{.Files}}</td><td>{{bytes .LogicalBytes}}</td><td>{{bytes .PhysicalBytes}}</td><td>{{.Source}}</td><td>{{when .ReceivedAt}}</td>
+  </tr>
+  {{end}}
+</table>
+{{else}}<p class="muted">No versions yet.</p>{{end}}
+{{end}}
